@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Checkout — Cédulas</title>
+  <title>Checkout — Pacotes</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -11,122 +11,116 @@
     :root {
       --bg: #0b0d0c;
       --surface: #141816;
-      --surface-2: #1c221f;
-      --border: #2a322d;
+      --surface-2: #1b201d;
+      --border: rgba(255, 255, 255, 0.09);
       --text: #f3f5f4;
-      --muted: #9aa59f;
+      --muted: #9aa39e;
       --accent: #d4f933;
       --accent-text: #0b0d0c;
       --danger: #ff5c5c;
-      --ok: #5be37d;
+      --radius: 16px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: "Plus Jakarta Sans", sans-serif;
-      letter-spacing: -0.015em;
-      background: radial-gradient(circle at top, #18201b 0%, var(--bg) 55%);
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
       color: var(--text);
-      min-height: 100vh;
-      padding: 20px;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .container {
-      max-width: 1040px;
+    .wrap {
+      max-width: 980px;
       margin: 0 auto;
+      padding: 24px 16px 64px;
     }
 
-    .topbar {
+    .promo-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: var(--radius);
       padding: 14px 18px;
-      margin-bottom: 20px;
+      margin-bottom: 24px;
     }
 
-    .timer-box {
+    .promo-label {
       display: flex;
       align-items: center;
       gap: 10px;
-      flex-wrap: wrap;
+      font-size: 14px;
+      font-weight: 600;
     }
 
-    .offer-tag {
+    .badge {
       background: var(--accent);
       color: var(--accent-text);
       font-weight: 800;
       font-size: 12px;
-      padding: 6px 10px;
+      padding: 4px 10px;
       border-radius: 999px;
-      text-transform: uppercase;
+      letter-spacing: 0.02em;
     }
 
-    .digits {
-      display: inline-flex;
+    .timer {
+      display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
+      font-variant-numeric: tabular-nums;
     }
 
     .digit {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      color: var(--text);
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      width: 28px;
-      height: 34px;
       border-radius: 8px;
-      display: grid;
-      place-items: center;
+      padding: 6px 10px;
+      font-weight: 700;
       font-size: 15px;
+      min-width: 34px;
+      text-align: center;
     }
-
-    .sep { font-weight: 800; color: var(--accent); padding: 0 2px; }
-
-    .ghost-btn {
-      background: transparent;
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-size: 12px;
-      cursor: pointer;
-    }
-    .ghost-btn:hover { color: var(--text); border-color: var(--accent); }
 
     .grid {
       display: grid;
       grid-template-columns: 1.25fr 0.85fr;
       gap: 20px;
+      align-items: start;
     }
 
-    @media (max-width: 860px) {
+    @media (max-width: 820px) {
       .grid { grid-template-columns: 1fr; }
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: var(--radius);
       padding: 20px;
       margin-bottom: 16px;
     }
 
-    h1 { font-size: 22px; margin-bottom: 6px; }
-    h2 { font-size: 16px; margin-bottom: 14px; }
-    .sub { color: var(--muted); font-size: 14px; }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      letter-spacing: -0.02em;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0 0 18px;
+    }
 
     .packages {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 12px;
-      margin-top: 14px;
     }
 
     @media (max-width: 640px) {
@@ -136,51 +130,563 @@
     .pkg {
       background: var(--surface-2);
       border: 1.5px solid var(--border);
-      border-radius: 16px;
+      border-radius: 14px;
       padding: 16px;
       cursor: pointer;
-      transition: 0.15s ease;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+      text-align: left;
+      color: inherit;
+      font: inherit;
     }
 
+    .pkg:hover { transform: translateY(-1px); }
     .pkg.active {
       border-color: var(--accent);
       box-shadow: 0 0 0 1px var(--accent);
     }
 
-    .pkg-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: rgba(212, 249, 51, 0.12);
-      color: var(--accent);
-      display: grid;
-      place-items: center;
-      font-weight: 800;
+    .pkg-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
       font-size: 18px;
     }
 
-    .pkg-title { font-weight: 700; font-size: 15px; line-height: 1.3; }
-    .pkg-price { font-size: 20px; font-weight: 800; color: var(--accent); }
+    .pkg-price {
+      font-size: 22px;
+      font-weight: 800;
+      margin: 4px 0 8px;
+    }
 
-    .features {
+    .pkg-features {
       list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      display: grid;
+      gap: 5px;
+    }
+
+    .row {
       display: flex;
-      flex-direction: column;
-      gap: 6px;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: var(--text);
+      font: inherit;
+      font-size: 14px;
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    button.btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      color: var(--text);
+      font: inherit;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    button.btn-primary {
+      width: 100%;
+      background: var(--accent);
+      color: var(--accent-text);
+      border: none;
+      border-radius: 12px;
+      padding: 15px 18px;
+      font: inherit;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      margin-top: 14px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .tab {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px;
+      color: var(--text);
+      font: inherit;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .tab.active {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .card-fields {
+      display: none;
+      margin-top: 12px;
+      gap: 10px;
+    }
+
+    .card-fields.open {
+      display: grid;
+    }
+
+    .line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .line.total {
+      border-top: 1px solid var(--border);
+      margin-top: 8px;
+      padding-top: 14px;
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .msg {
+      margin-top: 8px;
       font-size: 13px;
       color: var(--muted);
     }
 
-    .features li::before {
-      content: "✓ ";
-      color: var(--accent);
-      font-weight: 700;
+    .msg.err { color: var(--danger); }
+    .msg.ok { color: var(--accent); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
     }
 
-    .row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap:
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .notice {
+      margin-top: 18px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .admin-toggle {
+      margin-top: 10px;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 12px;
+      cursor: pointer;
+      text-decoration: underline;
+      padding: 0;
+    }
+
+    .admin-panel {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .admin-panel.open { display: block; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="promo-bar">
+      <div class="promo-label">
+        <span class="badge">13% OFF</span>
+        <span>Janela promocional ativa — cupons <strong>13L</strong> / <strong>13L7</strong></span>
+      </div>
+      <div class="timer" aria-label="Temporizador de 16 minutos">
+        <span class="digit" id="m1">1</span>
+        <span class="digit" id="m2">6</span>
+        <span>:</span>
+        <span class="digit" id="s1">0</span>
+        <span class="digit" id="s2">0</span>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div>
+        <div class="card">
+          <h1>Escolha seu pacote</h1>
+          <p class="sub">Mesmo item base em três faixas de volume. O pacote de R$ 496,00 inclui frete grátis.</p>
+          <div class="packages" id="packagesContainer"></div>
+        </div>
+
+        <div class="card">
+          <strong>Cupom promocional</strong>
+          <div class="row">
+            <input type="text" id="couponInput" placeholder="Digite 13L ou 13L7" autocomplete="off" />
+            <button class="btn" id="applyCouponBtn" type="button">Aplicar</button>
+          </div>
+          <div class="msg" id="couponMsg"></div>
+        </div>
+
+        <div class="card">
+          <strong>Frete por CEP</strong>
+          <div class="row">
+            <input type="text" id="cepInput" placeholder="CEP (8 dígitos)" inputmode="numeric" maxlength="9" />
+            <button class="btn" id="calcShippingBtn" type="button">Calcular</button>
+          </div>
+          <div class="msg" id="shippingMsg">Tarifa base: R$ 15,00 (zerada no pacote de R$ 496,00).</div>
+        </div>
+
+        <div class="card">
+          <strong>Forma de pagamento</strong>
+          <div class="tabs" role="tablist">
+            <button class="tab active" data-method="pix" type="button">Pix (+3%)</button>
+            <button class="tab" data-method="card" type="button">Cartão</button>
+            <button class="tab" data-method="boleto" type="button">Boleto</button>
+          </div>
+          <div class="card-fields" id="cardFields">
+            <input type="text" id="cardNumber" placeholder="Número do cartão (simulação)" inputmode="numeric" />
+            <div class="row">
+              <input type="text" id="cardExp" placeholder="MM/AA" inputmode="numeric" />
+              <input type="text" id="cardCvv" placeholder="CVV" inputmode="numeric" />
+            </div>
+          </div>
+          <div class="msg" id="paymentMsg">Pix selecionado: condição cumulativa de +3% sobre o valor base no resumo.</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <strong>Resumo do pedido</strong>
+          <div class="line" style="margin-top:12px;">
+            <span id="summaryIcon">◈</span>
+            <span id="summaryPkgName" style="color:var(--text);font-weight:600;">—</span>
+          </div>
+          <div class="line">
+            <span>Condição de envio</span>
+            <span id="summaryPkgDesc">—</span>
+          </div>
+          <div class="line">
+            <span>Subtotal</span>
+            <span id="summaryPrice">R$ 0,00</span>
+          </div>
+          <div class="line" id="discountLine" style="display:none;">
+            <span>Desconto (13%)</span>
+            <span id="summaryDiscount" style="color:var(--accent);">- R$ 0,00</span>
+          </div>
+          <div class="line" id="pixLine" style="display:none;">
+            <span>Ajuste Pix (+3%)</span>
+            <span id="summaryPix">+ R$ 0,00</span>
+          </div>
+          <div class="line">
+            <span>Frete</span>
+            <span id="summaryShipping">A calcular</span>
+          </div>
+          <div class="line total">
+            <span>Total</span>
+            <span id="summaryTotal">R$ 0,00</span>
+          </div>
+
+          <button class="btn-primary" id="checkoutBtn" type="button">Finalizar Pedido</button>
+
+          <button class="admin-toggle" id="toggleAdminBtn" type="button">Ajustar tarifa base de frete</button>
+          <div class="admin-panel" id="adminPanel">
+            <div class="row">
+              <input type="text" id="baseShippingInput" placeholder="Ex: 15.00" inputmode="decimal" />
+              <button class="btn" id="saveShippingBtn" type="button">Salvar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="notice">
+          Protótipo estático de front-end para auditoria e testes. Pagamentos, cupons e cálculo final devem ser validados no servidor antes de qualquer operação real.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <h2 id="modalTitle" style="margin:0 0 8px;font-size:20px;">Resumo da simulação</h2>
+      <p class="sub" id="modalBody" style="margin-bottom:16px;"></p>
+      <button class="btn-primary" id="closeModalBtn" type="button" style="margin-top:0;">Fechar</button>
+    </div>
+  </div>
+
+  <script>
+    const PACKAGES = [
+      {
+        id: "p50",
+        icon: "◈",
+        name: "Pacote 1 — R$ 50,00",
+        price: 50,
+        freeShipping: false,
+        features: ["Cédulas tratadas", "Exame UV", "Marcas d'água oficiais"]
+      },
+      {
+        id: "p247",
+        icon: "◆",
+        name: "Pacote 2 — R$ 247,00",
+        price: 247,
+        freeShipping: false,
+        features: ["Cédulas tratadas", "Exame UV", "Marcas d'água oficiais"]
+      },
+      {
+        id: "p496",
+        icon: "❖",
+        name: "Pacote 3 — R$ 496,00",
+        price: 496,
+        freeShipping: true,
+        features: ["Cédulas tratadas", "Exame UV", "Marcas d'água oficiais", "Frete grátis"]
+      }
+    ];
+
+    const TIMER_KEY = "checkout_cedu_timer_end_v1";
+    const TIMER_DURATION_MS = 16 * 60 * 1000;
+
+    let selectedId = "p50";
+    let paymentMethod = "pix";
+    let couponApplied = false;
+    let shippingCalculated = false;
+    let baseShipping = 15;
+
+    const packagesContainer = document.getElementById("packagesContainer");
+    const couponInput = document.getElementById("couponInput");
+    const couponMsg = document.getElementById("couponMsg");
+    const cepInput = document.getElementById("cepInput");
+    const shippingMsg = document.getElementById("shippingMsg");
+    const cardFields = document.getElementById("cardFields");
+    const paymentMsg = document.getElementById("paymentMsg");
+
+    const summaryIconEl = document.getElementById("summaryIcon");
+    const summaryPkgNameEl = document.getElementById("summaryPkgName");
+    const summaryPkgDescEl = document.getElementById("summaryPkgDesc");
+    const summaryPriceEl = document.getElementById("summaryPrice");
+    const discountLineEl = document.getElementById("discountLine");
+    const summaryDiscountEl = document.getElementById("summaryDiscount");
+    const pixLineEl = document.getElementById("pixLine");
+    const summaryPixEl = document.getElementById("summaryPix");
+    const summaryShippingEl = document.getElementById("summaryShipping");
+    const summaryTotalEl = document.getElementById("summaryTotal");
+
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalBody = document.getElementById("modalBody");
+    const adminPanel = document.getElementById("adminPanel");
+    const baseShippingInput = document.getElementById("baseShippingInput");
+
+    function formatBRL(value) {
+      return value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function getTimerEnd() {
+      let end = Number(localStorage.getItem(TIMER_KEY));
+      if (!end || Number.isNaN(end) || end <= Date.now()) {
+        end = Date.now() + TIMER_DURATION_MS;
+        localStorage.setItem(TIMER_KEY, String(end));
+      }
+      return end;
+    }
+
+    function isCouponWindowOpen() {
+      return getTimerEnd() > Date.now();
+    }
+
+    function renderTimer() {
+      const remaining = Math.max(0, getTimerEnd() - Date.now());
+      const totalSec = Math.floor(remaining / 1000);
+      const mins = String(Math.floor(totalSec / 60)).padStart(2, "0");
+      const secs = String(totalSec % 60).padStart(2, "0");
+
+      document.getElementById("m1").textContent = mins[0];
+      document.getElementById("m2").textContent = mins[1];
+      document.getElementById("s1").textContent = secs[0];
+      document.getElementById("s2").textContent = secs[1];
+
+      if (totalSec === 0 && couponApplied) {
+        couponApplied = false;
+        couponMsg.textContent = "Tempo expirado: cupom desativado.";
+        couponMsg.className = "msg err";
+        updateSummary();
+      }
+    }
+
+    function renderPackages() {
+      packagesContainer.innerHTML = "";
+      PACKAGES.forEach((pkg) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pkg" + (pkg.id === selectedId ? " active" : "");
+        btn.innerHTML = `
+          <div class="pkg-top">
+            <span>${pkg.icon}</span>
+            ${pkg.freeShipping ? '<span class="badge">Frete grátis</span>' : ""}
+          </div>
+          <div style="font-weight:700;font-size:14px;">${pkg.name}</div>
+          <div class="pkg-price">${formatBRL(pkg.price)}</div>
+          <ul class="pkg-features">
+            ${pkg.features.map((f) => `<li>• ${f}</li>`).join("")}
+          </ul>
+        `;
+        btn.addEventListener("click", () => {
+          selectedId = pkg.id;
+          renderPackages();
+          updateSummary();
+        });
+        packagesContainer.appendChild(btn);
+      });
+    }
+
+    function updateSummary() {
+      const pkg = PACKAGES.find((p) => p.id === selectedId) || PACKAGES[0];
+      const discount = couponApplied && isCouponWindowOpen() ? pkg.price * 0.13 : 0;
+      const pixAdjustment = paymentMethod === "pix" ? pkg.price * 0.03 : 0;
+      const shipping = pkg.freeShipping ? 0 : (shippingCalculated ? baseShipping : 0);
+      const total = Math.max(0, pkg.price - discount + pixAdjustment + shipping);
+
+      summaryIconEl.textContent = pkg.icon;
+      summaryPkgNameEl.textContent = pkg.name;
+      summaryPkgDescEl.textContent = pkg.freeShipping ? "Frete grátis no final" : "Frete calculado no final";
+      summaryPriceEl.textContent = formatBRL(pkg.price);
+
+      if (discount > 0) {
+        discountLineEl.style.display = "flex";
+        summaryDiscountEl.textContent = `- ${formatBRL(discount)}`;
+      } else {
+        discountLineEl.style.display = "none";
+      }
+
+      if (pixAdjustment > 0) {
+        pixLineEl.style.display = "flex";
+        summaryPixEl.textContent = `+ ${formatBRL(pixAdjustment)}`;
+      } else {
+        pixLineEl.style.display = "none";
+      }
+
+      summaryShippingEl.textContent = pkg.freeShipping
+        ? "Grátis"
+        : (shippingCalculated ? formatBRL(shipping) : "A calcular");
+      summaryTotalEl.textContent = formatBRL(total);
+    }
+
+    document.getElementById("applyCouponBtn").addEventListener("click", () => {
+      const code = couponInput.value.trim().toUpperCase();
+      if (!isCouponWindowOpen()) {
+        couponApplied = false;
+        couponMsg.textContent = "Janela do cupom encerrada.";
+        couponMsg.className = "msg err";
+      } else if (code === "13L" || code === "13L7") {
+        couponApplied = true;
+        couponMsg.textContent = `Cupom ${code} aplicado (13% OFF).`;
+        couponMsg.className = "msg ok";
+      } else {
+        couponApplied = false;
+        couponMsg.textContent = "Cupom inválido. Use 13L ou 13L7.";
+        couponMsg.className = "msg err";
+      }
+      updateSummary();
+    });
+
+    document.getElementById("calcShippingBtn").addEventListener("click", () => {
+      const digits = cepInput.value.replace(/\D/g, "");
+      if (digits.length !== 8) {
+        shippingCalculated = false;
+        shippingMsg.textContent = "Informe um CEP válido com 8 dígitos.";
+        shippingMsg.className = "msg err";
+      } else {
+        shippingCalculated = true;
+        shippingMsg.textContent = `CEP ${digits.slice(0, 5)}-${digits.slice(5)} calculado.`;
+        shippingMsg.className = "msg ok";
+      }
+      updateSummary();
+    });
+
+    document.querySelectorAll(".tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        paymentMethod = tab.dataset.method;
+        document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t === tab));
+        const isCard = paymentMethod === "card";
+        cardFields.classList.toggle("open", isCard);
+        paymentMsg.textContent = paymentMethod === "pix"
+          ? "Pix selecionado: condição cumulativa de +3% sobre o valor base no resumo."
+          : paymentMethod === "card"
+            ? "Cartão selecionado (campos visíveis apenas neste modo)."
+            : "Boleto selecionado.";
+        updateSummary();
+      });
+    });
+
+    document.getElementById("toggleAdminBtn").addEventListener("click", () => {
+      adminPanel.classList.toggle("open");
+      baseShippingInput.value = String(baseShipping.toFixed(2));
+    });
+
+    document.getElementById("saveShippingBtn").addEventListener("click", () => {
+      const parsed = Number(String(baseShippingInput.value).replace(",", "."));
+      if (!Number.isNaN(parsed) && parsed >= 0) {
+        baseShipping = parsed;
+        shippingMsg.textContent = `Tarifa base atualizada para ${formatBRL(baseShipping)}.`;
+        shippingMsg.className = "msg ok";
+        updateSummary();
+      }
+    });
+
+    document.getElementById("checkoutBtn").addEventListener("click", () => {
+      const pkg = PACKAGES.find((p) => p.id === selectedId) || PACKAGES[0];
+      const discount = couponApplied && isCouponWindowOpen() ? pkg.price * 0.13 : 0;
+      const pixAdjustment = paymentMethod === "pix" ? pkg.price * 0.03 : 0;
+      const shipping = pkg.freeShipping ? 0 : (shippingCalculated ? baseShipping : 0);
+      const total = Math.max(0, pkg.price - discount + pixAdjustment + shipping);
+
+      modalBody.textContent = `${pkg.name} | Método: ${paymentMethod.toUpperCase()} | Frete: ${pkg.freeShipping ? "Grátis" : formatBRL(shipping)} | Total: ${formatBRL(total)}.`;
+      modalBackdrop.classList.add("open");
+    });
+
+    document.getElementById("closeModalBtn").addEventListener("click", () => {
+      modalBackdrop.classList.remove("open");
+    });
+
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) modalBackdrop.classList.remove("open");
+    });
+
+    getTimerEnd();
+    renderPackages();
+    renderTimer();
+    updateSummary();
+    setInterval(renderTimer, 1000);
+  </script>
+</body>
+</html>
